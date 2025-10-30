@@ -1,0 +1,37 @@
+server:
+  port: 9094
+  servlet:
+    context-path: /
+    encoding:
+      force: true
+    jsp:
+      init-parameters:
+        development: true
+
+mybatis:
+  mapper-locations:
+  - classpath:mapper/**/*.xml
+
+spring:
+  application:
+    name: work
+    
+  config:
+    import:
+      - optional:file:.env[.properties]
+  
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
+      
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${MYSQL_URL}
+    username: ${MYSQL_USERNAME}
+    password: ${MYSQL_PASSWORD}
+    
