@@ -97,13 +97,11 @@
 </style>
 </head>
 <body>
-	<%@ include file="nav.jsp" %>
-	
 	<div class="container">
 		<div class="join-box">
 			<div class="join-header">
 				<h1> Project Name 회원가입 </h1>
-				<button> 뒤로가기 </button>
+				<button id="login-location"> 뒤로가기 </button>
 			</div>
 			<div class="join-content">
 				<div class="join-input">
@@ -188,6 +186,12 @@
 			}
 		}
 		
+	});
+	
+	// 뒤로가기 버튼
+	const loginlocation = document.getElementById('login-location');
+	loginlocation.addEventListener('click', () => {
+		window.location.href = '/auth/login';
 	});
 	
 	// 유틸 함수 들

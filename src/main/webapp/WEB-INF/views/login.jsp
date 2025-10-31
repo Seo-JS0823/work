@@ -105,8 +105,6 @@
 </style>
 </head>
 <body>
-	<%@ include file="nav.jsp" %>
-	
 	<div class="container">
 		<div class="join-box">
 			<div class="join-header">
@@ -119,8 +117,8 @@
 					<p id="id-valid"></p>
 				</div>
 				<div class="join-input">
-					<h3> 비밀번호 <span style="font-size: 1.1rem; color: #dc3545;">영문, 숫자, 특수문자를 하나씩 포함한 10글자 이상.</span> </h3>
-					<input type="text" id="password" placeholder="비밀번호를 입력해 주세요.">
+					<h3> 비밀번호 </h3>
+					<input type="password" id="password" placeholder="비밀번호를 입력해 주세요.">
 					<p id="password-valid"></p>
 				</div>
 				<div class="join-btns">
@@ -131,33 +129,12 @@
 		</div>
 	</div>
 <script>
-	const member = { 'name': undefined, 'part': undefined, 'id': undefined, 'password': undefined };
-	
-	// Name : 성함, Part : 부서, Id : 아이디, Password: 비밀번호
-	const name = document.getElementById('name');
-	name.addEventListener('change', (e) => {
-		if(valid({ 'msg':'성함', 'value':name.value })) {
-			validText('name', 'name-valid', '#00ba37', '✔');
-		} else {
-			validText('name', 'name-valid', '#dc3545', '성함을 입력해 주세요.');
-			e.preventDefault();
-		}
-	});
-	
-	const part = document.getElementById('part');
-	part.addEventListener('change', (e) => {
-		if(valid({ 'msg':'부서명', 'value':part.value })) {
-			validText('part', 'part-valid', '#00ba37', '✔');
-		} else {
-			validText('part', 'part-valid', '#dc3545', '부서명을 입력해 주세요.');
-			e.preventDefault();
-		}
-	});
+	const member = { 'id': undefined, 'password': undefined };
 	
 	const id = document.getElementById('id'); // TODO: ID API 호출해서 검사
 	id.addEventListener('change', () => {
 		if(valid({ 'msg':'아이디', 'value':id.value })) {
-			validText('id', 'id-valid', '#00ba37', '사용가능한 아이디 입니다.');
+			validText('id', 'id-valid', '#00ba37', 'OK');
 		} else {
 			validText('id', 'id-valid', '#dc3545', '아이디를 입력해 주세요.');
 		}
@@ -166,15 +143,15 @@
 	const password = document.getElementById('password');
 	password.addEventListener('change', () => {
 		if(valid({ 'msg':'비밀번호', 'value':password.value })) {
-			validText('password', 'password-valid', '#00ba37', '사용가능한 비밀번호 입니다.', true, /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[~@#$!%*?&])[a-zA-Z\d~@#$!%*?&]{8,}$/);
+			validText('password', 'password-valid', '#00ba37', 'OK', true, /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[~@#$!%*?&])[a-zA-Z\d~@#$!%*?&]{8,}$/);
 		} else {
 			validText('password', 'password-valid', '#dc3545', '비밀번호를 입력해 주세요.');
 		}
 	});
 	
-	// 회원가입 버튼
-	const join = document.getElementById('join');
-	join.addEventListener('click', (e) => {
+	// 로그인 버튼
+	const login = document.getElementById('login');
+	login.addEventListener('click', (e) => {
 		
 		for(const [name, value] of Object.entries(member)) {
 			console.log(`\${name}:\${value}`);
@@ -186,6 +163,13 @@
 			}
 		}
 		
+		window.location.href = '/home';
+	});
+	
+	// 회원가입 버튼
+	const joinlocation = document.getElementById('join-location');
+	joinlocation.addEventListener('click', () => {
+		window.location.href = '/auth/join';
 	});
 	
 	// 유틸 함수 들

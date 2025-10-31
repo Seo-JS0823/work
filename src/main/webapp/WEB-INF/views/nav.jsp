@@ -17,6 +17,9 @@
 				<li class="nav-item">
 					<input type="text" id="search" placeholder="search...">
 				</li>
+				<li class="nav-item">
+					<a id="member-state" href="/logout">로그아웃</a>
+				</li>
 			</ul>
 		</div>
 	</nav>
