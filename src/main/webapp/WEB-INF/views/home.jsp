@@ -4,10 +4,9 @@
 <head>
 	<meta charset="UTF-8">
 	<link rel="stylesheet" href="/css/reset.css">
-	<title>Redis</title>
+	<title>안녕 나는 홈</title>
 </head>
 <body>
-	<%@ include file="nav.jsp" %>
-	<h1>안녕 나는 홈!</h1>
+	<h1>안녕 나는 홈</h1>
 </body>
 </html>
