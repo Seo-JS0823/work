@@ -45,6 +45,9 @@
   
 4. 업무에 대한 메모:
    - URL: /api/work-memo (GET, POST, PATCH, DELETE)
+   
+5. 멤버관련 (로그인, 회원가입, 로그아웃):
+   - URL: /api/auth/member (GET, POST, PATCH)
 
 ### 추가 기능 할 만한 것 ###
 1. 업무 등록할 때 장소가 지정되어 있으면
